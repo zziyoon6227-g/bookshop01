@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=utf-8"
 	pageEncoding="utf-8"
 	 isELIgnored="false" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <c:set var="contextPath"  value="${pageContext.request.contextPath}"  />
 <!-- 주문자 휴대폰 번호 -->
 <c:set  var="orderer_hp" value=""/>
@@ -18,6 +18,7 @@
 <c:set var="total_delivery_price" value="0" />
 
 <head>
+<script src="${contextPath}/resources/jquery/jquery-1.6.2.min.js"></script>
 <style>
 #layer {
 	z-index: 2;

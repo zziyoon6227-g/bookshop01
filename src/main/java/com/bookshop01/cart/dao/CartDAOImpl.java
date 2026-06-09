@@ -38,7 +38,7 @@ public class CartDAOImpl  implements  CartDAO{
 	}
 	
 	public void updateCartGoodsQty(CartVO cartVO) throws DataAccessException{
-		sqlSession.insert("mapper.cart.updateCartGoodsQty",cartVO);
+		sqlSession.update("mapper.cart.updateCartGoodsQty", cartVO);
 	}
 	
 	public void deleteCartGoods(int cart_id) throws DataAccessException{

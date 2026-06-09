@@ -29,8 +29,7 @@ import com.bookshop01.member.vo.MemberVO;
 public class CartControllerImpl extends BaseController implements CartController{
 	@Autowired
 	private CartService cartService;
-	@Autowired
-	private CartVO cartVO;
+	
 	@Autowired
 	private MemberVO memberVO;
 	
@@ -39,26 +38,34 @@ public class CartControllerImpl extends BaseController implements CartController
 		String viewName=(String)request.getAttribute("viewName");
 		ModelAndView mav = new ModelAndView(viewName);
 		HttpSession session=request.getSession();
+
 		MemberVO memberVO=(MemberVO)session.getAttribute("memberInfo");
 		String member_id=memberVO.getMember_id();
+
+		CartVO cartVO = new CartVO();
+
 		cartVO.setMember_id(member_id);
 		Map<String ,List> cartMap=cartService.myCartList(cartVO);
 		session.setAttribute("cartMap", cartMap);
 		return mav;
 	}
 	@RequestMapping(value="/addGoodsInCart.do" ,method = RequestMethod.POST,produces = "application/text; charset=utf8")
-	public  @ResponseBody String addGoodsInCart(@RequestParam("goods_id") int goods_id,
-			                    HttpServletRequest request, HttpServletResponse response)  throws Exception{
+	public @ResponseBody String addGoodsInCart(@RequestParam("goods_id") int goods_id,
+                                           @RequestParam(value="cart_goods_qty", defaultValue="1") int cart_goods_qty,
+                                           HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session=request.getSession();
 		memberVO=(MemberVO)session.getAttribute("memberInfo");
 		String member_id=memberVO.getMember_id();
 		
+		CartVO cartVO = new CartVO();
+
 		cartVO.setMember_id(member_id);
-	
 		cartVO.setGoods_id(goods_id);
-		cartVO.setMember_id(member_id);
+		cartVO.setCart_goods_qty(cart_goods_qty);
+
 		boolean isAreadyExisted=cartService.findCartGoods(cartVO);
 		System.out.println("isAreadyExisted:"+isAreadyExisted);
+
 		if(isAreadyExisted==true){
 			return "already_existed";
 		}else{
@@ -74,6 +81,9 @@ public class CartControllerImpl extends BaseController implements CartController
 		HttpSession session=request.getSession();
 		memberVO=(MemberVO)session.getAttribute("memberInfo");
 		String member_id=memberVO.getMember_id();
+		
+		CartVO cartVO = new CartVO();
+
 		cartVO.setGoods_id(goods_id);
 		cartVO.setMember_id(member_id);
 		cartVO.setCart_goods_qty(cart_goods_qty);

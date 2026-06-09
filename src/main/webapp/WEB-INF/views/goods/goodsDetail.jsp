@@ -2,8 +2,8 @@
     pageEncoding="utf-8" 	isELIgnored="false"%>
    
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %> 
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt"%>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions"%>
 <c:set var="contextPath"  value="${pageContext.request.contextPath}"  />
 <c:set var="goods"  value="${goodsMap.goodsVO}"  />
 <c:set var="imageList"  value="${goodsMap.imageList }"  />
@@ -15,6 +15,17 @@
 %>  
 <html>
 <head>
+<meta charset="utf-8">
+
+<link href="${contextPath}/resources/css/main.css" rel="stylesheet" type="text/css">
+<link href="${contextPath}/resources/css/basic-jquery-slider.css" rel="stylesheet" type="text/css">
+<link href="${contextPath}/resources/css/mobile.css" rel="stylesheet" type="text/css">
+
+<script src="${contextPath}/resources/jquery/jquery-1.6.2.min.js"></script>
+<script src="${contextPath}/resources/jquery/jquery.easing.1.3.js"></script>
+<script src="${contextPath}/resources/jquery/tabs.js"></script>
+<script src="${contextPath}/resources/jquery/carousel.js"></script>
+
 <style>
 #layer {
 	z-index: 2;
@@ -48,8 +59,8 @@
 			async : false, //false인 경우 동기식으로 처리한다.
 			url : "${contextPath}/cart/addGoodsInCart.do",
 			data : {
-				goods_id:goods_id
-				
+			goods_id: goods_id,
+			cart_goods_qty: $("#order_goods_qty").val()
 			},
 			success : function(data, textStatus) {
 				//alert(data);
@@ -269,9 +280,14 @@ function fn_order_each_goods(goods_id,goods_title,goods_sales_price,fileName){
 			<a href="javascript:" onClick="javascript:imagePopup('close', '.layer01');"> <img
 				src="${contextPath}/resources/image/close.png" id="close" />
 			</a> <br /> <font size="12" id="contents">장바구니에 담았습니다.</font><br>
-<form   action='${contextPath}/cart/myCartList.do'  >				
-		<input  type="submit" value="장바구니 보기">
-</form>			
+<form action='${contextPath}/cart/myCartList.do'>
+	<input type="submit" value="장바구니 보기">
+</form>
+
+		</div>
+	</div>
+
+<input type="hidden" name="isLogOn" id="isLogOn" value="${isLogOn}"/>
+
 </body>
 </html>
-<input type="hidden" name="isLogOn" id="isLogOn" value="${isLogOn}"/>

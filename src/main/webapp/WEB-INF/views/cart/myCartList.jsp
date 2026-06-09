@@ -12,6 +12,7 @@
 <c:set  var="totalDeliveryPrice" value="0" /> <!-- 총 배송비 --> 
 <c:set  var="totalDiscountedPrice" value="0" /> <!-- 총 할인금액 -->
 <head>
+<script src="${contextPath}/resources/jquery/jquery-1.6.2.min.js"></script>
 <script type="text/javascript">
 function calcGoodsPrice(bookPrice,obj){
 	var totalPrice,final_total_price,totalNum;
@@ -79,9 +80,10 @@ function modify_cart_qty(goods_id,bookPrice,index){
 		success : function(data, textStatus) {
 			//alert(data);
 			if(data.trim()=='modify_success'){
-				alert("수량을 변경했습니다!!");	
+			alert("수량을 변경했습니다!!");
+			location.reload();
 			}else{
-				alert("다시 시도해 주세요!!");	
+			alert("다시 시도해 주세요!!");	
 			}
 			
 		},
@@ -228,7 +230,7 @@ function fn_order_all_cart_goods(){
 				         </strong>
 					</td>
 					<td>
-					   <input type="text" id="cart_goods_qty" name="cart_goods_qty" size=3 value="${cart_goods_qty}"><br>
+					   <input type="text" name="cart_goods_qty" size="3" value="${cart_goods_qty}"><br>
 						<a href="javascript:modify_cart_qty(${item.goods_id },${item.goods_sales_price*0.9 },${cnt.count-1 });" >
 						    <img width=25 alt=""  src="${contextPath}/resources/image/btn_modify_qty.jpg">
 						</a>
